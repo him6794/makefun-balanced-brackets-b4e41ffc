@@ -19,13 +19,14 @@ if names:
             lines.pop()  # artifact after final LF; a real empty last line survives as ''
     out = []
     for line in lines:
-        if not _BR.search(line):
+        toks = _BR.findall(line)
+        if not toks:
             out.append(_TRUE)
             continue
         stack = []
         stack_append = stack.append
         ok = True
-        for tok in _BR.findall(line):
+        for tok in toks:
             b = tok[0]
             want = _CLOSE.get(b)
             if want is None:
