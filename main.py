@@ -23,12 +23,13 @@ if names:
             out.append(_TRUE)
             continue
         stack = []
+        stack_append = stack.append
         ok = True
         for tok in _BR.findall(line):
             b = tok[0]
             want = _CLOSE.get(b)
             if want is None:
-                stack.append(b)
+                stack_append(b)
             elif not stack or stack.pop() != want:
                 ok = False
                 break
